@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | PhishShield</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+</head>
+<body>
+
+  <!-- FLASH MESSAGES (Added) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+          {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+      {% endif %}
+  {% endwith %}
+
+  <!-- POPUP ALERT SCRIPT (Added) -->
+  <script>
+      window.onload = function () {
+          let flashMessages = document.querySelectorAll(".flash");
+          flashMessages.forEach(msg => {
+              alert(msg.textContent);
+          });
+      };
+  </script>
+
+  <!-- Header -->
+  <header>
+    <h1>PhishShield</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">HOME</a>
+      <a href="{{ url_for('about') }}">ABOUT</a>
+      <a href="{{ url_for('url_detector') }}">SERVICE</a>
+      <a href="{{ url_for('contact') }}">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-container">
+      <h2>Contact Us</h2>
+      <p>Have questions or suggestions? We'd love to hear from you.</p>
+
+      <form action="/submit_contact" method="POST" class="contact-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email address" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <h2>Our Team</h2>
+    <p>Meet the minds behind the Phishing URL Detector project.</p>
+
+    <div class="team-container">
+      <div class="team-card fade-in">
+        <img src="{{ url_for('static', filename='member1.jpeg') }}" alt="Manali Patil" />
+        <h3>Manali Patil</h3>
+        <p class="role">Project Lead & Backend Developer</p>
+      </div>
+
+      <div class="team-card fade-in">
+        <img src="{{ url_for('static', filename='member2.jpeg') }}" alt="Siddhi Patil" />
+        <h3>Siddhi Patil</h3>
+        <p class="role">Frontend Developer</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Phishing URL Detector | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const cards = document.querySelectorAll(".fade-in");
+
+    const appearOptions = {
+      threshold: 0.3,
+    };
+
+    const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("appear");
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    cards.forEach(card => {
+      appearOnScroll.observe(card);
+    });
+  </script>
+
+</body>
+</html>

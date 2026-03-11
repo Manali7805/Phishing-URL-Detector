@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishShield | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <!-- Header / Navbar -->
+        <header class="navbar">
+            <div class="logo">PhishShield</div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="{{ url_for('home') }}">HOME</a></li>
+                    <li><a href="{{ url_for('about') }}">ABOUT</a></li>
+                    <li><a href="{{ url_for('url_detector') }}">SERVICE</a></li>
+                    <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+                </ul>
+            </nav>
+            <div class="search">
+                <input type="search" class="srch" placeholder="Type To Search">
+                <button class="btn">Search</button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="main">
+            <section class="hero">
+                <!-- Left Content -->
+                <div class="content">
+                    <h1>Phishing URL <span>Detector</span></h1>
+                    <p class="par">
+                        Protect yourself from malicious links. Detect phishing URLs instantly and stay safe online.
+                    </p>
+                    <!-- ✅ Updated JOIN US button -->
+                    <a href="{{ url_for('signup') }}" class="cn">JOIN US</a>
+
+                </div>
+
+                <!-- Right Login Form -->
+                <div class="form">
+                    <form action="/login" method="POST">
+                        <h2>Login Here</h2>
+                        <input type="email" name="email" placeholder="Enter Email Here" required>
+                        <input type="password" name="password" placeholder="Enter Password Here" required>
+                        <button class="btnn" type="submit">Login</button>
+
+                        <p class="link">Don't have an account? <a href="{{ url_for('signup') }}">Sign Up Here</a></p>
+
+                        <p class="liw">Log in With</p>
+
+                        <div class="social-icons">
+                            <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                            <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                            <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                            <a href="#"><ion-icon name="logo-google"></ion-icon></a>
+                            <a href="#"><ion-icon name="logo-skype"></ion-icon></a>
+                        </div>
+                    </form>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    {% for category, message in messages %}
+                    <p class="flash {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            &copy; 2025 PhishShield. All Rights Reserved.
+        </footer>
+    </div>
+    <script>
+    window.onload = function () {
+        let flashMessages = document.querySelectorAll(".flash");
+        flashMessages.forEach(msg => {
+            alert(msg.textContent);
+        });
+    };
+</script>
+
+</body>
+
+</html>

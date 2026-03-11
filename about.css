@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0d0d0d;
+    color: #f5f5f5;
+}
+
+/* Header & Navbar */
+header {
+    background-color: #111;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #ff6600;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ff6600;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+                url('{{ url_for("static", filename="images/banner.jpg") }}') center/cover no-repeat;
+    color: white;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    color: #ff6600;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #ddd;
+}
+
+/* About Section */
+.about {
+    padding: 60px 15%;
+    background-color: #141414;
+    text-align: center;
+}
+
+.about h2 {
+    color: #ff6600;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.about p {
+    color: #ccc;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Mission Section */
+.mission {
+    background-color: #0e0e0e;
+    padding: 60px 15%;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+.mission h2 {
+    color: #ff6600;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.mission p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Team Section */
+.team {
+    padding: 70px 10%;
+    background-color: #111;
+    text-align: center;
+}
+
+.team h2 {
+    color: #ff6600;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.team-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* keeps 2 members centered */
+    gap: 60px; /* slightly bigger gap for 2 members */
+}
+
+.team-member {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    width: 280px; /* slightly wider for 2 members */
+    padding: 25px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.2);
+}
+
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 102, 0, 0.5);
+}
+
+.team-member img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #ff6600;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.team-member h3 {
+    color: #ff6600;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.team-member .role {
+    color: #ddd;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.team-member .desc {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* Footer */
+footer {
+    background-color: #0a0a0a;
+    color: #888;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+    border-top: 1px solid #222;
+}

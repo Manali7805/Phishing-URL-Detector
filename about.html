@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <h1>PhishShield</h1>
+            <nav class="menu">
+                <a href="{{ url_for('home') }}">HOME</a>
+                <a href="{{ url_for('about') }}">ABOUT</a>
+                <a href="{{ url_for('url_detector') }}">SERVICE</a>
+                <a href="{{ url_for('contact') }}">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Our Project</h2>
+        <p>
+            The Phishing URL Detector is a cybersecurity web application designed to
+            identify suspicious or malicious websites using intelligent feature extraction
+            and analysis techniques. Our goal is to help users safely navigate the web
+            by detecting phishing links in real time.
+        </p>
+    </section>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>About Our Mission</h2>
+            <p>Building a safer internet through intelligent phishing detection</p>
+        </div>
+    </section>
+
+    <!-- About Description -->
+    <section class="about">
+        <h2>Who We Are</h2>
+        <p>
+            We are a passionate team of cybersecurity enthusiasts and developers
+            dedicated to protecting internet users from online fraud. The
+            <strong>Phishing URL Detector</strong> identifies suspicious and malicious links
+            using advanced feature analysis and machine learning techniques.
+        </p>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="mission-content">
+            <h2>Our Vision</h2>
+            <p>
+                Our goal is to make web browsing safer for everyone. We believe
+                technology should empower users, not endanger them. By combining
+                automation with human insight, we deliver a tool that helps detect
+                phishing attempts instantly.
+            </p>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <h2>Meet Our Team</h2>
+        <div class="team-container">
+            <div class="team-member">
+                <img src="{{ url_for('static', filename='member1.jpeg') }}" alt="Manali Patil">
+                <h3>Manali Patil</h3>
+                <p class="role">Project Lead & Backend Developer</p>
+                <p class="desc">Guides the project architecture and ensures backend performance.</p>
+            </div>
+
+            <div class="team-member">
+                <img src="{{ url_for('static', filename='member2.jpeg') }}" alt="Siddhi Patil">
+                <h3>Siddhi Patil</h3>
+                <p class="role">Frontend Developer</p>
+                <p class="desc">Designs and develops the user-friendly web interface.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Phishing URL Detector | Designed with 💻 & 🔒</p>
+    </footer>
+
+</body>
+
+</html>
